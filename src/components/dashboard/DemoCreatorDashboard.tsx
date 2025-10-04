@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/DemoAuthContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -84,21 +85,26 @@ export default function DemoCreatorDashboard({ userProfile }: { userProfile: Use
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-red-50">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b">
+      <header className="glass-effect border-b border-white/20 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">Creator Dashboard</h1>
-              <p className="text-gray-600">Welcome back, {userProfile.displayName}!</p>
-            </div>
-            <div className="text-right">
-              <p className="text-sm text-gray-600">Total Revenue</p>
-              <p className="text-2xl font-bold text-green-600">${totalRevenue.toFixed(2)}</p>
-              <div className="mt-2">
-                <LogoutButton />
+            <div className="flex items-center space-x-4">
+              <div className="w-10 h-10 bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 rounded-full flex items-center justify-center">
+                <span className="text-white font-bold text-lg">🎨</span>
               </div>
+              <div>
+                <h1 className="text-2xl font-bold gradient-text">Creator Dashboard</h1>
+                <p className="text-gray-600 text-sm">Welcome back, {userProfile.displayName}! ✨</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-6">
+              <div className="text-right">
+                <p className="text-sm text-gray-600">Total Revenue</p>
+                <p className="text-2xl font-bold gradient-text">${totalRevenue.toFixed(2)}</p>
+              </div>
+              <LogoutButton />
             </div>
           </div>
         </div>
@@ -155,56 +161,84 @@ export default function DemoCreatorDashboard({ userProfile }: { userProfile: Use
             </Card>
 
             {/* Growth Simulation */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Growth Simulation</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Simulate growth events like viral content, brand partnerships, or follower milestones.
-                </p>
-                <Button onClick={simulateGrowth} className="bg-purple-600 hover:bg-purple-700">
-                  Simulate Growth Event
-                </Button>
-              </CardContent>
-            </Card>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+            >
+              <Card className="investment-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <span>🚀</span>
+                    <span>Growth Simulation</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-600 mb-6 leading-relaxed">
+                    Simulate growth events like viral content, brand partnerships, or follower milestones. 
+                    Watch your revenue grow and share the success with your investors!
+                  </p>
+                  <Button 
+                    onClick={simulateGrowth} 
+                    className="instagram-button w-full h-12 text-lg font-semibold"
+                  >
+                    🎯 Simulate Growth Event
+                  </Button>
+                </CardContent>
+              </Card>
+            </motion.div>
           </div>
 
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Revenue Summary */}
-            <Card className="stats-card">
-              <CardHeader>
-                <CardTitle>Revenue Summary</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div>
-                    <p className="text-sm text-gray-600">Total Revenue</p>
-                    <p className="text-2xl font-bold text-green-600">${totalRevenue.toFixed(2)}</p>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              <Card className="stats-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <span>💰</span>
+                    <span>Revenue Summary</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl">
+                      <p className="text-sm text-gray-600">Total Revenue</p>
+                      <p className="text-3xl font-bold text-green-600">${totalRevenue.toFixed(2)}</p>
+                    </div>
+                    <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl">
+                      <p className="text-sm text-gray-600">Your Share (70%)</p>
+                      <p className="text-2xl font-bold gradient-text">${(totalRevenue * 0.7).toFixed(2)}</p>
+                    </div>
+                    <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl">
+                      <p className="text-sm text-gray-600">Investors Share (20%)</p>
+                      <p className="text-2xl font-bold text-blue-600">${(totalRevenue * 0.2).toFixed(2)}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-sm text-gray-600">Your Share (70%)</p>
-                    <p className="text-xl font-bold">${(totalRevenue * 0.7).toFixed(2)}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-600">Investors Share (20%)</p>
-                    <p className="text-xl font-bold">${(totalRevenue * 0.2).toFixed(2)}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </motion.div>
 
             {/* Badges */}
-            <Badges 
-              userRole="creator" 
-              userStats={{
-                totalInvestments,
-                totalEarnings: 0,
-                totalRevenue,
-                followers,
-              }} 
-            />
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.3 }}
+            >
+              <Badges 
+                userRole="creator" 
+                userStats={{
+                  totalInvestments,
+                  totalEarnings: 0,
+                  totalRevenue,
+                  followers,
+                }} 
+              />
+            </motion.div>
           </div>
         </div>
       </div>

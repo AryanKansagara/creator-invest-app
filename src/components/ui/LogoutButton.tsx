@@ -19,7 +19,7 @@ export default function LogoutButton() {
     <Button 
       onClick={handleLogout}
       variant="outline"
-      className="text-gray-600 hover:text-gray-800"
+      className="border-2 border-gray-200 hover:border-pink-400 text-gray-600 hover:text-pink-600 rounded-xl px-4 py-2 transition-all duration-300 hover:bg-pink-50"
     >
       Logout
     </Button>
